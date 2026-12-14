@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+:root{font-family:'IBM Plex Mono',monospace;color:#dce1d1;background:#10130f;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;background:#10130f}
+button{font:inherit}
+.page{min-height:100vh;padding:16px 3vw 22px;background:radial-gradient(ellipse at 50% 40%,#263126 0%,#141a14 50%,#0c0f0c 100%);overflow:hidden}
+.topline,.bottomline{display:flex;justify-content:space-between;gap:12px;color:#a8b39c;font-size:10px;letter-spacing:.13em;border-bottom:1px solid #59634f;padding:0 2px 10px}
+.signal{white-space:nowrap}
+.ecosystem{width:min(1120px,94vw);margin:18px auto 0}
+.life-band{height:94px;position:relative;overflow:visible;background:linear-gradient(180deg,#182019aa,#11171055);border-left:1px solid #66745b55;border-right:1px solid #66745b55}
+.top-band{border-top:1px solid #69745d;border-bottom:1px dashed #69745d66}
+.bottom-band{border-bottom:1px solid #69745d;border-top:1px dashed #69745d66}
+.observation{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:#263326;border-left:1px solid #69745d;border-right:1px solid #69745d;isolation:isolate}
+.film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-3;background:#273526}
+.video-wash{position:absolute;inset:0;background:linear-gradient(180deg,#10170d44,#18231512 45%,#0a100b55);pointer-events:none;z-index:-2}
+.scanlines{position:absolute;inset:0;z-index:8;pointer-events:none;opacity:.12;background:repeating-linear-gradient(0deg,transparent 0 3px,#dce8d0 4px,transparent 5px)}
+.camera-label,.record-label,.coordinates,.field-counter,.expand-button,.sound-button{position:absolute;z-index:10;background:#10160fc9;color:#dbe4d0;padding:6px 8px;font-size:9px;letter-spacing:.12em}
+.camera-label{top:12px;left:12px}.record-label{top:12px;right:12px}.record-label b{color:#c76b56}
+.coordinates{bottom:12px;left:12px;line-height:1.7}.field-counter{bottom:12px;right:12px}
+.expand-button,.sound-button{right:12px;border:1px solid #9aa78d;cursor:pointer}
+.expand-button{top:42px}.sound-button{top:76px}
+.expand-button:hover,.sound-button:hover{background:#dce4d4;color:#10160f}
+.organism{position:absolute;z-index:11;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:crosshair;padding:0;filter:drop-shadow(0 3px 5px #000c);animation:idle 7s ease-in-out infinite alternate}
+.organism img{display:block;width:100%;height:auto;max-height:78px;object-fit:contain;pointer-events:none;user-select:none}
+.organism.human{width:clamp(29px,3.6vw,49px)}
+.organism.mosquito{width:clamp(25px,2.8vw,38px)}
+.organism:hover{filter:drop-shadow(0 0 9px #dce4b4) brightness(1.12)}
+.scan-box{position:absolute;left:calc(100% + 5px);top:2px;min-width:112px;padding:5px 6px;border:1px solid #e04c43;color:#ffaaa0;background:#180b0be8;font:8px/1.4 'IBM Plex Mono',monospace;text-align:left;letter-spacing:.05em;opacity:0;transition:opacity .12s ease;pointer-events:none;box-shadow:0 0 9px #f34b3655}
+.scan-box:before{content:'';position:absolute;left:-6px;top:7px;width:6px;border-top:1px solid #e04c43}
+.scan-box b,.scan-box em,.scan-box i{display:block;font-style:normal}
+.scan-box em{color:#f18d82}.scan-box i{opacity:.7;font-size:7px}
+.organism:hover .scan-box,.organism:focus-visible .scan-box{opacity:1;animation:targetBlink 1.7s steps(1,end) infinite}
+.organism:nth-child(even) .scan-box{left:auto;right:calc(100% + 5px)}
+.growth{position:absolute;top:50%;z-index:7;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;pointer-events:none;filter:drop-shadow(0 3px 7px #000b);animation:appear .4s ease-out both}
+.growth img{display:block;height:auto;max-width:100px;max-height:82px;object-fit:contain}
+.growth.blood img{width:66px}.growth.acorn img{width:44px}.growth.tree img{width:82px;max-height:88px}
+.growth span{margin-top:1px;background:#10160fc9;color:#dce6cf;padding:3px 5px;font-size:7px;letter-spacing:.08em;white-space:nowrap}
+.poem{margin:24px auto 20px;text-align:center;color:#e3e3d6;font-family:Georgia,serif;font-size:clamp(27px,3.5vw,42px);line-height:1.28;letter-spacing:.01em}
+.bottomline{max-width:1120px;margin:0 auto;border-top:1px solid #59634f;border-bottom:0;padding:10px 2px 0}
+.hint{text-align:center;color:#788572;font-size:8px;letter-spacing:.14em;margin-top:14px}
+.ecosystem.expanded .observation{position:fixed;z-index:30;inset:2vh 2vw;width:96vw;height:96vh;aspect-ratio:auto}
+.ecosystem.expanded .film{object-fit:contain;background:#050705}
+@keyframes idle{0%{translate:-2px 0}100%{translate:3px 0}}
+@keyframes targetBlink{0%,18%,22%,64%,68%,100%{opacity:1}20%,66%{opacity:.2}}
+@keyframes appear{from{opacity:0;scale:.7}to{opacity:1;scale:1}}
+@media(max-width:700px){.page{padding:12px}.topline,.bottomline{font-size:8px;flex-wrap:wrap}.ecosystem{width:100%;margin-top:14px}.life-band{height:78px}.organism.human{width:29px}.organism.mosquito{width:25px}.scan-box{min-width:90px;font-size:7px}.growth.tree img{width:65px}.poem{font-size:25px;margin:18px auto}.camera-label,.record-label,.coordinates,.field-counter,.expand-button,.sound-button{font-size:7px}}
